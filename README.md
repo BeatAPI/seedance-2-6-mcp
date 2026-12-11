@@ -1,12 +1,41 @@
+<p align="center"><a href="https://beatapi.io/happywan-api?utm_source=github&utm_medium=readme&utm_campaign=seedance-2-6-mcp"><img src="https://raw.githubusercontent.com/BeatAPI/awesome-seedance-2-6-prompts/main/assets/readme-hero.webp" alt="Awesome Seedance 2.6 Prompts" width="100%" /></a></p>
+
 # Seedance 2.6 MCP · inspect a teaser, run a control
 
 **Pre-Release / Partner Teaser Tracker · Pre-Release Watchlist · 11 December 2026.** [Renoise's partner teaser](https://x.com/renoiseai/status/2131021912281338347) describes 45-second takes, 70 reference files and character continuity across styles. ByteDance has yet to confirm a public Seedance 2.6 API ID.
 
 Use the read-only `seedance26_compare_specs` tool to confirm which model can accept your shot plan. To make a video, select a live model explicitly or use the default Seedance 2.5 baseline.
 
+## Connect to the hosted explorer
+
+For a zero-install connection, paste this into a remote SSE-capable client such as Cursor (`.cursor/mcp.json`). Open the [Gradio explorer](https://huggingface.co/spaces/karmen-beatapi/seedance-2-6-mcp) to use the same hosted tools in a browser. Start with a catalog search or parameter check.
+
+```json
+{
+  "mcpServers": {
+    "seedance-gallery": {
+      "url": "https://karmen-beatapi-seedance-2-6-mcp.hf.space/gradio_api/mcp/sse"
+    }
+  }
+}
+```
+
 ## Connect a local MCP client
 
-Clone this repository and run `npm ci && npm test` with Node.js 22. Configure a stdio server with command `node` and the absolute path to `dist/index.js` as its argument. Supply `BEATAPI_API_KEY` in your client's environment for video tools. `BEATAPI_MODEL=happywan` changes the default. The [GitHub-based configuration](mcp.json) is an alternative for clients that can run npx.
+With Node.js 22, npm and Git installed, paste this into Claude Desktop’s `claude_desktop_config.json` or Cursor’s `.cursor/mcp.json`. If you already have servers configured, add the entry under your existing `mcpServers` key. The first launch downloads the GitHub package.
+
+```json
+{
+  "mcpServers": {
+    "seedance-local": {
+      "command": "npx",
+      "args": ["-y", "github:BeatAPI/seedance-2-6-mcp"]
+    }
+  }
+}
+```
+
+Restart the client, then call `seedance26_compare_specs`. The local comparison tool works without credentials. For video generation, make `BEATAPI_API_KEY` available to the server process through the client’s environment settings. Set `BEATAPI_MODEL=happywan` there to make HappyWan the local default.
 
 1. Call `seedance26_compare_specs` without a key. Its `publicModelId` field for the teaser is null.
 2. Call `seedance26_text_to_video` with a prompt, `model: "happywan"` and a short duration. Submission creates a billable task. Use `seedance26_reference_to_video` for image, video and audio arrays.
