@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "seedance-2-6": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:BeatAPI/seedance-2-6-mcp"
+      ]
+    }
+  }
+}
