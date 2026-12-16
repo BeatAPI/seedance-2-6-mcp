@@ -1,14 +1,14 @@
-<p align="center"><a href="https://beatapi.io/happywan-api?utm_source=github&utm_medium=readme&utm_campaign=seedance-2-6-mcp"><img src="https://raw.githubusercontent.com/BeatAPI/awesome-seedance-2-6-prompts/main/assets/readme-hero.webp" alt="Awesome Seedance 2.6 Prompts" width="100%" /></a></p>
+<p align="center"><a href="https://beatapi.io/seedance-2.6-api?utm_source=github&utm_medium=readme&utm_campaign=seedance-2-6-mcp"><img src="https://raw.githubusercontent.com/BeatAPI/awesome-seedance-2-6-prompts/main/assets/readme-hero.webp" alt="Seedance 2.6 & 2.6 Flash MCP by BeatAPI" width="100%" /></a></p>
 
-# Seedance 2.6 MCP · inspect a teaser, run a control
+# Seedance 2.6 & 2.6 Flash Video Generation API MCP
 
-**Pre-Release / Partner Teaser Tracker · Pre-Release Watchlist · 11 December 2026.** [Renoise's partner teaser](https://x.com/renoiseai/status/2131021912281338347) describes 45-second takes, 70 reference files and character continuity across styles. ByteDance has yet to confirm a public Seedance 2.6 API ID.
+> **Officially announced Dec 16, 2026 at Volcano Engine FORCE (Seedance 2.6 + Seedance 2.6 Flash confirmed; Seedance 3.0 slated for Early 2027) · Official API launching soon · Live baseline on Seedance 2.5 & HappyWan.**
 
-Use the read-only `seedance26_compare_specs` tool to confirm which model can accept your shot plan. To make a video, select a live model explicitly or use the default Seedance 2.5 baseline.
+Use the read-only `seedance26_compare_specs` tool to confirm which live model can accept your shot plan while the official Seedance 2.6 / 2.6 Flash API opens. To generate video today, select `seedance-2.5` or `happywan` via BeatAPI.
 
 ## Connect to the hosted explorer
 
-For a zero-install connection, paste this into a remote SSE-capable client such as Cursor (`.cursor/mcp.json`). Open the [Gradio explorer](https://huggingface.co/spaces/karmen-beatapi/seedance-2-6-mcp) to use the same hosted tools in a browser. Start with a catalog search or parameter check.
+For a zero-install connection, paste this into a remote SSE-capable client such as Cursor (`.cursor/mcp.json`). Open the [Gradio explorer](https://huggingface.co/spaces/karmen-beatapi/seedance-2-6-mcp) to use the same hosted tools in a browser.
 
 ```json
 {
@@ -22,35 +22,35 @@ For a zero-install connection, paste this into a remote SSE-capable client such 
 
 ## Connect a local MCP client
 
-With Node.js 22, npm and Git installed, paste this into Claude Desktop’s `claude_desktop_config.json` or Cursor’s `.cursor/mcp.json`. If you already have servers configured, add the entry under your existing `mcpServers` key. The first launch downloads the GitHub package.
+With Node.js 22 and npm installed, paste this into Claude Desktop’s `claude_desktop_config.json` or Cursor’s `.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "seedance-local": {
       "command": "npx",
-      "args": ["-y", "github:BeatAPI/seedance-2-6-mcp"]
+      "args": ["-y", "@beatapi/seedance-2-6-mcp"]
     }
   }
 }
 ```
 
-Restart the client, then call `seedance26_compare_specs`. The local comparison tool works without credentials. For video generation, make `BEATAPI_API_KEY` available to the server process through the client’s environment settings. Set `BEATAPI_MODEL=happywan` there to make HappyWan the local default.
+Restart the client, then call `seedance26_compare_specs`. The local comparison tool works without credentials. For video generation, provide `BEATAPI_API_KEY` from [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=readme&utm_campaign=seedance-2-6-mcp) in your client environment. Set `BEATAPI_MODEL=happywan` to make HappyWan the default, or switch to the official Seedance 2.6 / 2.6 Flash ID once live.
 
-1. Call `seedance26_compare_specs` without a key. Its `publicModelId` field for the teaser is null.
-2. Call `seedance26_text_to_video` with a prompt, `model: "happywan"` and a short duration. Submission creates a billable task. Use `seedance26_reference_to_video` for image, video and audio arrays.
-3. Read the result with `seedance26_get_task` and the returned task ID. For repeat runs, save the prompt, model and reference order.
+1. Call `seedance26_compare_specs` without a key (`publicModelId` stays `null` until the official 2.6 API opens).
+2. Call `seedance26_text_to_video` with a prompt, `model: "happywan"` or `"seedance-2.5"`, and duration. Submission creates a billable task. Use `seedance26_reference_to_video` for image, video, and audio arrays.
+3. Read the result with `seedance26_get_task` and the returned task ID.
 
 ## Container and registry files
 
-Build with `docker build -t seedance26-mcp .` and use `docker run --rm -i -e BEATAPI_API_KEY seedance26-mcp` for stdio. [Glama metadata](glama.json) and the [Official MCP Registry manifest](server.json) are included for a subsequent submission. Publish the matching npm package before submitting its registry manifest.
+Build with `docker build -t seedance26-mcp .` and run `docker run --rm -i -e BEATAPI_API_KEY seedance26-mcp` for stdio. [Glama metadata](glama.json) and the [Official MCP Registry manifest](server.json) are maintained in this repository.
 
-## HappyWan vs Seedance 2.6
+## HappyWan vs Seedance 2.5 vs Seedance 2.6 (16 Dec 2026)
 
-| Model | Evidence on 11 Dec 2026 | Maximum single generation | Reference inputs | API model ID |
+| Model | Status (16 Dec 2026) | Maximum single generation | Reference inputs | API model ID |
 | --- | --- | --- | --- | --- |
 | [Seedance 2.5](https://beatapi.io/seedance-2.5-api?utm_source=github&utm_medium=readme&utm_campaign=seedance-2-6-mcp) | Live on BeatAPI | 30 seconds | 30 images + 10 videos + 10 audio files | `seedance-2.5` |
 | [HappyWan](https://beatapi.io/happywan-api?utm_source=github&utm_medium=readme&utm_campaign=seedance-2-6-mcp) | Live on BeatAPI | 45 seconds | 50 images + 10 videos + 10 audio files | `happywan` |
-| [Seedance 2.6](https://x.com/renoiseai/status/2131021912281338347) | Renoise partner teaser | 45 seconds claimed | 70 total claimed. Media split unconfirmed. | Awaiting official ID |
+| [Seedance 2.6 & 2.6 Flash](https://beatapi.io/seedance-2.6-api?utm_source=github&utm_medium=readme&utm_campaign=seedance-2-6-mcp) | Announced Dec 16 at Volcano Engine FORCE · API launching soon | Up to 45 seconds (announced) | Up to 70 references (exact API split pending) | Launching soon (pending) |
 
-Pick an attributed prompt and its Seedance 2.5 baseline clip in the [comparison gallery](https://github.com/BeatAPI/awesome-seedance-2-6-prompts). The teaser supplies no matched 2.6 output for measuring quality.
+Pick an attributed prompt and its Seedance 2.5 baseline clip in the [comparison gallery](https://github.com/BeatAPI/awesome-seedance-2-6-prompts) or browse 300+ playable examples at [beatapi.io/seedance-2-5-prompts](https://beatapi.io/seedance-2-5-prompts?utm_source=github&utm_medium=readme&utm_campaign=seedance-2-6-mcp).

@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BeatAPI/seedance-2-6-mcp",
-  "title": "Seedance 2.6 partner tracker",
-  "description": "Compare the 45s/70-ref teaser with live HappyWan and Seedance 2.5 video tools.",
-  "websiteUrl": "https://beatapi.io/seedance-2.5-api",
+  "title": "Seedance 2.6 & 2.6 Flash Video API MCP",
+  "description": "Seedance 2.6 & 2.6 Flash video generation API MCP (announced Dec 16, 2026; API launching soon) with live Seedance 2.5 & HappyWan tools.",
+  "websiteUrl": "https://beatapi.io/seedance-2.6-api",
   "icons": [
     {
       "src": "https://beatapi.io/logo-light.png",
@@ -20,7 +20,7 @@
     "url": "https://github.com/BeatAPI/seedance-2-6-mcp",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registryType": "npm",

@@ -1,7 +1,7 @@
 {
   "name": "@beatapi/seedance-2-6-mcp",
   "version": "0.1.0",
-  "description": "Seedance 2.6 partner teaser tracker for MCP clients. Inspect the 45s / 70-reference comparison and submit live HappyWan or Seedance 2.5 tasks.",
+  "description": "Seedance 2.6 & 2.6 Flash Video Generation API MCP server (announced Dec 16, 2026 at Volcano Engine FORCE; API launching soon) with live Seedance 2.5 & HappyWan tools.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -23,6 +23,7 @@
   "keywords": [
     "seedance-2-6",
     "seedance-2-6-api",
+    "seedance-2-6-flash",
     "happywan-vs-seedance-2-6",
     "45s-video",
     "70-references",
@@ -44,7 +45,7 @@
   ],
   "author": "BeatAPI <support@beatapi.io>",
   "license": "MIT",
-  "homepage": "https://beatapi.io/seedance-2.5-api",
+  "homepage": "https://beatapi.io/seedance-2.6-api",
   "repository": {
     "type": "git",
     "url": "https://github.com/BeatAPI/seedance-2-6-mcp.git"
