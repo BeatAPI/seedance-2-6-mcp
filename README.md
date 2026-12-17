@@ -1,4 +1,4 @@
-<p align="center"><a href="https://beatapi.io/seedance-2.6-api?utm_source=github&utm_medium=readme&utm_campaign=seedance-2-6-mcp"><img src="https://raw.githubusercontent.com/BeatAPI/awesome-seedance-2-6-prompts/main/assets/readme-hero.webp" alt="Seedance 2.6 & 2.6 Flash MCP by BeatAPI" width="100%" /></a></p>
+<p align="center"><a href="https://beatapi.io/seedance-2.6-api?utm_source=github&utm_medium=readme&utm_campaign=seedance-2-6-mcp"><img src="./assets/readme-hero.webp" alt="Seedance 2.6 & 2.6 Flash MCP by BeatAPI" width="100%" /></a></p>
 
 # Seedance 2.6 & 2.6 Flash Video Generation API MCP
 
@@ -50,6 +50,12 @@ Restart the client, then call `seedance26_compare_specs`. The local comparison t
 ## Container and registry files
 
 Build with `docker build -t seedance26-mcp .` and run `docker run --rm -i -e BEATAPI_API_KEY seedance26-mcp` for stdio. [Glama metadata](glama.json) and the [Official MCP Registry manifest](server.json) are maintained in this repository.
+
+## Try on Glama
+
+[![Glama MCP Server](https://glama.ai/mcp/servers/@BeatAPI/seedance-2-6-mcp/badge)](https://glama.ai/mcp/servers/BeatAPI/seedance-2-6-mcp)
+
+View the [Seedance 2.6 & 2.6 Flash MCP Server listing on Glama](https://glama.ai/mcp/servers/BeatAPI/seedance-2-6-mcp) to inspect server tools, metadata, and launch readiness.
 
 ## HappyWan vs Seedance 2.5 vs Seedance 2.6 (16 Dec 2026)
 
