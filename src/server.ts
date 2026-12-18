@@ -4,7 +4,10 @@ import { BeatApiClient, BeatApiError, type BeatApiTask, extractOutputUrl } from 
 import { LIVE_PAGE_URL, MODEL_SPECS, SERVER_NAME, SERVER_VERSION, resolveModel } from './config.js';
 
 const httpsUrl = z.string().url().startsWith('https://');
-const resolutionEnum = z.enum(["480p","720p","1080p","4K"] as [string, ...string[]]).default("720p");
+const resolutionEnum = z
+  .enum(["480p", "720p", "1080p", "4K"] as [string, ...string[]])
+  .default("720p")
+  .describe('Output resolution (480p is for live seedance-2.5 / happywan drafts; Seedance 2.6 starts at 720p).');
 const ratioEnum = z.enum(["adaptive","21:9","16:9","4:3","1:1","3:4","9:16"] as [string, ...string[]]).optional();
 
 function okJson(data: unknown) {
@@ -55,7 +58,7 @@ export function createMcpServer(options?: { apiKey?: string; baseUrl?: string; l
 
   const common = {
     model: z.string().optional().describe('Optional BeatAPI model ID override (defaults to seedance-2.5).'),
-    duration: z.number().int().min(4).max(45).default(5).describe('Duration in whole seconds (4–45).'),
+    duration: z.number().int().min(4).max(45).default(5).describe('Duration in whole seconds (4-30 for Seedance 2.5 / 2.6; 4-45 for HappyWan).'),
     resolution: resolutionEnum,
     generate_audio: z.boolean().default(true).describe("Generate synchronized native audio."),
     seed: z.number().int().min(0).max(2147483647).optional().describe("Optional reproducibility seed."),
@@ -66,7 +69,7 @@ export function createMcpServer(options?: { apiKey?: string; baseUrl?: string; l
 
   server.tool(
     'seedance26_text_to_video',
-    'Generate a 4–45s video from text via BeatAPI (Seedance 2.6 watchlist · defaults to live seedance-2.5).',
+    'Generate a video from text via BeatAPI (defaults to live seedance-2.5 up to 30s; happywan supports 4-45s; Seedance 2.6 gateway coming soon).',
     { prompt: z.string().min(1).max(5000), aspect_ratio: ratioEnum, ...common },
     async (args) => {
       try {
@@ -179,7 +182,7 @@ export function createMcpServer(options?: { apiKey?: string; baseUrl?: string; l
 
   server.tool(
     'seedance26_video_extend',
-    'Extend an existing video clip by 4–45 new seconds using BeatAPI task_type: "extend" (seedance-2.5).',
+    'Extend an existing video clip (4-30s on Seedance 2.5/2.6; up to 45s on HappyWan) using BeatAPI task_type: "extend" (defaults to seedance-2.5).',
     {
       prompt: z.string().min(1).max(5000),
       video_url: httpsUrl,
@@ -233,7 +236,7 @@ export function createMcpServer(options?: { apiKey?: string; baseUrl?: string; l
 
   server.tool(
     'seedance26_compare_specs',
-    'Inspect Seedance 2.6 watchlist status, live BeatAPI seedance-2.5 specs, and the HappyWan comparison. Works without an API key.',
+    'Inspect official BytePlus ModelArk Seedance 2.6 & 2.6 Flash specs (4-30s, 720p/1080p/4K, 50/20 refs, BeatAPI gateway coming soon) vs live Seedance 2.5 (with 480p) and HappyWan (45s / 70 refs). Works without an API key.',
     {},
     async () => okJson(MODEL_SPECS),
   );

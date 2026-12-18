@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BeatAPI/seedance-2-6-mcp",
   "title": "Seedance 2.6 & 2.6 Flash Video API MCP",
-  "description": "Seedance 2.6 & 2.6 Flash Video Generation API MCP (API launching soon) + live 2.5/HappyWan tools.",
+  "description": "Seedance 2.6 (4-30s, 720p/1080p/4K, 50 refs) & 2.6 Flash MCP (coming soon) + live 2.5/HappyWan.",
   "websiteUrl": "https://beatapi.io/seedance-2.6-api",
   "icons": [
     {
@@ -20,12 +20,12 @@
     "url": "https://github.com/BeatAPI/seedance-2-6-mcp",
     "source": "github"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@beatapi/seedance-2-6-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       },

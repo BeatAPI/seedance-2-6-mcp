@@ -1,7 +1,7 @@
 {
   "name": "@beatapi/seedance-2-6-mcp",
-  "version": "0.1.0",
-  "description": "Seedance 2.6 & 2.6 Flash Video Generation API MCP server (announced Dec 16, 2026 at Volcano Engine FORCE; API launching soon) with live Seedance 2.5 & HappyWan tools.",
+  "version": "0.1.1",
+  "description": "Seedance 2.6 (4-30s, 720p/1080p/4K, 50 refs, Video Edit & Extend) & 2.6 Flash MCP server via BeatAPI (gateway coming soon) with live Seedance 2.5 & HappyWan tools.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -25,8 +25,9 @@
     "seedance-2-6-api",
     "seedance-2-6-flash",
     "happywan-vs-seedance-2-6",
-    "45s-video",
-    "70-references",
+    "4k-video",
+    "video-edit",
+    "video-extend",
     "bytedance",
     "beatapi",
     "ai-video",
