@@ -64,7 +64,7 @@ export class BeatApiClient {
       method,
       headers: {
         Authorization: `Bearer ${key}`,
-        'User-Agent': 'beatapi-mcp/1.0.0',
+        'User-Agent': 'beatapi-seedance-2-6-mcp/0.1.2',
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         ...headers,
       },
@@ -132,7 +132,7 @@ export class BeatApiClient {
         Authorization: `Bearer ${key}`,
         'Content-Type': spec.mime,
         'Content-Length': String(bytes.byteLength),
-        'User-Agent': 'beatapi-mcp/1.0.0',
+        'User-Agent': 'beatapi-seedance-2-6-mcp/0.1.2',
       },
       body: bytes,
     });

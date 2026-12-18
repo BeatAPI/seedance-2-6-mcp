@@ -1,7 +1,7 @@
 {
   "name": "@beatapi/seedance-2-6-mcp",
-  "version": "0.1.1",
-  "description": "Seedance 2.6 (4-30s, 720p/1080p/4K, 50 refs, Video Edit & Extend) & 2.6 Flash MCP server via BeatAPI (gateway coming soon) with live Seedance 2.5 & HappyWan tools.",
+  "version": "0.1.2",
+  "description": "LIVE Seedance 2.6 (4-30s, 720p/1080p/4K, 50 refs, edit/extend) & Seedance 2.6 Flash MCP server on BeatAPI (20% off launch pricing, 100% failed-task refund) + 2.5/HappyWan baselines.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
