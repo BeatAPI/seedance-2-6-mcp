@@ -14,8 +14,8 @@ Use this skill when connecting an MCP-compatible agent client (**Claude Code**, 
 - **Official MCP Registry ID**: `io.github.BeatAPI/seedance-2-6-mcp` (`v0.1.3`, npm `@beatapi/seedance-2-6-mcp@0.1.2`)
 - **Glama Listing**: https://glama.ai/mcp/servers/BeatAPI/seedance-2-6-mcp
 - **Authoritative Links**:
-  - Seedance 2.6 Docs: https://docs.beatapi.io/api-reference/video-api/seedance-2-6
-  - Seedance 2.6 Flash Docs: https://docs.beatapi.io/api-reference/video-api/seedance-2-6-flash
+  - Seedance 2.6 Docs: https://beatapi.io/docs/api-reference/video-api/seedance-2-6
+  - Seedance 2.6 Flash Docs: https://beatapi.io/docs/api-reference/video-api/seedance-2-6-flash
   - Product page: https://beatapi.io/seedance-2.6-api
   - Live pricing: https://beatapi.io/pricing
   - API keys: https://beatapi.io/dashboard/apikeys

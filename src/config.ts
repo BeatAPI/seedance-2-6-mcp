@@ -30,8 +30,8 @@ export const MODEL_SPECS = {
     'callback_url',
   ],
   docs: {
-    seedance26Docs: 'https://docs.beatapi.io/api-reference/video-api/seedance-2-6',
-    seedance26FlashDocs: 'https://docs.beatapi.io/api-reference/video-api/seedance-2-6-flash',
+    seedance26Docs: 'https://beatapi.io/docs/api-reference/video-api/seedance-2-6',
+    seedance26FlashDocs: 'https://beatapi.io/docs/api-reference/video-api/seedance-2-6-flash',
     productPage: 'https://beatapi.io/seedance-2.6-api',
     pricingPage: 'https://beatapi.io/pricing',
   },
@@ -65,7 +65,7 @@ export const MODEL_SPECS = {
         '4K_v2v': 7.73388,
         '4K_v2v_ref_video_delta_per_sec': 0.482112,
       },
-      docsUrl: 'https://docs.beatapi.io/api-reference/video-api/seedance-2-6',
+      docsUrl: 'https://beatapi.io/docs/api-reference/video-api/seedance-2-6',
       url: 'https://beatapi.io/seedance-2.6-api',
     },
     flash: {
@@ -90,7 +90,7 @@ export const MODEL_SPECS = {
         '1080p_v2v': 3.1185,
         '1080p_v2v_ref_video_delta_per_sec': 0.1944,
       },
-      docsUrl: 'https://docs.beatapi.io/api-reference/video-api/seedance-2-6-flash',
+      docsUrl: 'https://beatapi.io/docs/api-reference/video-api/seedance-2-6-flash',
       url: 'https://beatapi.io/seedance-2.6-api',
     },
   },
