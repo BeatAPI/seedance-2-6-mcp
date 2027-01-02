@@ -1,6 +1,6 @@
 {
   "name": "@beatapi/seedance-2-6-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Seedance 2.6 and Flash MCP server for video generation, editing, extension and task polling.",
   "type": "module",
   "main": "dist/index.js",

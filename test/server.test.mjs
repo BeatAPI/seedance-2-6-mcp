@@ -63,7 +63,7 @@ test('beatapi-seedance-2-6-mcp stdio initialize, tools/list, zero-key LIVE specs
   try {
     const init = await call('initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '1.0' } });
     assert.equal(init.result.serverInfo.name, 'beatapi-seedance-2-6-mcp');
-    assert.equal(init.result.serverInfo.version, '0.1.2');
+    assert.equal(init.result.serverInfo.version, '0.1.3');
     child.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized', params: {} }) + '\n');
 
     const list = await call('tools/list');

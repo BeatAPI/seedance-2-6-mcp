@@ -20,12 +20,12 @@
     "url": "https://github.com/BeatAPI/seedance-2-6-mcp",
     "source": "github"
   },
-  "version": "0.1.3",
+  "version": "0.1.4",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@beatapi/seedance-2-6-mcp",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "transport": {
         "type": "stdio"
       },
